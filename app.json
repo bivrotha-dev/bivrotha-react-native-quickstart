@@ -1,0 +1,8 @@
+{
+  "expo": {
+    "name": "Bivrotha React Native quickstart",
+    "slug": "bivrotha-react-native-quickstart",
+    "version": "1.0.0",
+    "plugins": [["@bivrotha/react-native", { "propertyKey": "bvp_..." }]]
+  }
+}
