@@ -1,0 +1,44 @@
+name: ci
+on:
+  push: { branches: [main, "ci/**"] }
+  pull_request:
+  schedule: [{ cron: "0 6 * * 1" }]
+permissions: { contents: read }
+jobs:
+  # The minimal app of the quickstart: type-checks and bundles with Metro and Hermes for both platforms.
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install --no-audit --no-fund
+      - run: npx expo install --check
+      - run: npx tsc --noEmit
+      - run: npx expo export --platform ios --platform android
+  # The calls the app makes (consent, track, flush), run in Node with the SDK's in-memory storage, against
+  # the sandbox property: the event must reach the edge as a test event. Skipped (not failed) when the
+  # secrets are absent.
+  sandbox:
+    runs-on: ubuntu-latest
+    env:
+      BIVROTHA_SANDBOX_PROPERTY: ${{ secrets.BIVROTHA_SANDBOX_PROPERTY }}
+      BIVROTHA_SANDBOX_SECRET: ${{ secrets.BIVROTHA_SANDBOX_SECRET }}
+      BIVROTHA_SANDBOX_PUBLIC_KEY: ${{ secrets.BIVROTHA_SANDBOX_PUBLIC_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install --no-audit --no-fund
+      - name: sandbox (event status test)
+        run: |
+          [ -n "$BIVROTHA_SANDBOX_SECRET" ] || { echo "no sandbox secrets (a fork, or none set): skipped"; exit 0; }
+          node --import ./.github/sandbox-hook.mjs scripts/sandbox.mjs
+          node .github/sandbox-check.mjs verify
+  package-links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node .github/check-links.mjs --package .
