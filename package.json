@@ -8,15 +8,15 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@bivrotha/react-native": "github:bivrotha-dev/bivrotha-react-native",
+    "@bivrotha/react-native": "github:bivrotha-dev/bivrotha-react-native#f8a9332f37ed3b353e54cf27429f4b2485357965",
     "@react-native-async-storage/async-storage": "2.2.0",
     "expo": "~58.1.0",
-    "expo-status-bar": "~58.0.0",
-    "react": "19.3.1",
+    "expo-status-bar": "~58.0.6",
+    "react": "19.3.0",
     "react-native": "0.88.2"
   },
   "devDependencies": {
-    "@types/react": "~19.2.0",
-    "typescript": "~5.9.0"
+    "@types/react": "~19.3.0",
+    "typescript": "~6.0.3"
   }
 }

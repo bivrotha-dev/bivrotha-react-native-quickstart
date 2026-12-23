@@ -1,5 +1,5 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { attachLifecycle, Bivrotha } from "@bivrotha/react-native";
+import { attachLifecycle, Bivrotha, type LinkingLike } from "@bivrotha/react-native";
 import { StatusBar } from "expo-status-bar";
 import { useEffect, useState } from "react";
 import { AppState, Button, Linking, StyleSheet, Text, View } from "react-native";
@@ -11,7 +11,8 @@ export default function App() {
   const [consent, setConsent] = useState<"unknown" | "granted" | "denied">("unknown");
 
   // app_opened, app_backgrounded (and a flush on the way), deep_link_opened
-  useEffect(() => attachLifecycle(bv, { AppState, Linking }), []);
+  // @bivrotha/react-native 0.5.0 types getInitialURL without the `undefined` React Native 0.88 declares.
+  useEffect(() => attachLifecycle(bv, { AppState, Linking: Linking as LinkingLike }), []);
 
   // Events are held in memory until the person answers; nothing is stored or sent before.
   const answer = async (grant: boolean) => {
